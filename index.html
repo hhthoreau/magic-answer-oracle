@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10162a">
+<meta name="description" content="고민을 떠올리고 마법의 책을 펼쳐 보세요. 10,000가지의 새로운 관점과 조언을 만날 수 있습니다.">
+<title>마법의 고민 해결책</title>
+<style>
+:root{color-scheme:dark;--night:#0e1225;--night2:#171c34;--gold:#e8c98c;--muted:#a6aabf;--edge:rgba(232,201,140,.24);--paper:#f5eddb;--ink:#29243a}
+*{box-sizing:border-box}
+body{margin:0;min-width:300px;background:radial-gradient(ellipse at 50% 16%,#25244b 0%,#151a33 37%,#0e1225 72%);color:#f8f4f0;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;min-height:100svh}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid #fbe2a8;outline-offset:4px}
+button:disabled{cursor:wait;opacity:.65}
+.stars{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#d9d8ed;box-shadow:0 0 8px #d9d8ed7f}
+.site-header{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:auto;padding:26px 36px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:#f6e5c8;font-weight:700;font-size:15px;letter-spacing:-.04em}
+.brand-mark{width:34px;height:34px;border:1px solid var(--edge);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}
+.library-btn{display:flex;gap:8px;align-items:center;justify-content:center;background:rgba(255,255,255,.035);border:1px solid #ffffff22;border-radius:8px;font-size:14px;padding:10px 15px;white-space:nowrap;color:#e8e7ef}
+.library-btn:hover{background:#ffffff0d;border-color:var(--edge)}
+.library-btn .heart{font-size:18px;color:var(--gold)}
+main{max-width:1040px;margin:0 auto;padding:20px 24px 30px;text-align:center}
+.hero{margin:0 auto 31px;max-width:760px}
+.ornament{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--gold);margin:10px auto 18px;font-size:17px;letter-spacing:.2em}
+.ornament:before,.ornament:after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+h1{margin:0;font-family:"Iropke Batang","MaruBuri","AppleMyungjo","Noto Serif KR",Georgia,serif;font-size:clamp(2.1rem,5.3vw,3.6rem);letter-spacing:-.075em;line-height:1.24;font-weight:600;text-shadow:0 6px 22px #0004}
+.hero p{font-size:clamp(.97rem,2.5vw,1.08rem);line-height:1.8;color:#c5c8dc;margin:16px 0 0;word-break:keep-all}
+.count{margin-top:13px;color:#e8ce9f;font-size:14px;letter-spacing:.04em;font-weight:600}
+.choice{margin:0 auto 24px;max-width:890px}
+.choice-label{font-size:14px;color:#c4c4d5;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{border:1px solid #9da2c02b;background:#131830ba;border-radius:999px;padding:9px 14px;color:#cfd0df;font-size:14px;line-height:1.1;transition:background .2s,border-color .2s}
+.chip:hover{border-color:#e3c18680;color:#fff}
+.chip.active{color:#f4ddad;border-color:#e2b875b0;background:#c29a4e1c;box-shadow:0 1px 14px #d7ad6d12}
+.stage{max-width:680px;margin:0 auto;position:relative;isolation:isolate}
+.stage:before{content:"";position:absolute;z-index:-1;inset:-32px -70px -22px;background:radial-gradient(ellipse,#ab7c5324,transparent 70%);pointer-events:none}
+.book{appearance:none;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;position:relative;border:1px solid #ba956680;min-height:400px;border-radius:9px 23px 23px 9px;background:radial-gradient(circle at 50% 28%,#3f4566 0%,#252943 28%,#1b2140 66%,#1a1c30 100%);box-shadow:inset 0 0 0 6px #171c2b,inset 0 0 0 7px #a8875e85,inset 12px 0 20px #0005,0 22px 68px #0008,0 0 60px #b5a3dd19;transition:transform .35s,box-shadow .35s;padding:30px;color:#f3dec0;overflow:hidden}
+.book:before{content:"";position:absolute;inset:14px 16px 14px 23px;border:1px solid #b28c5b55;border-radius:4px 16px 16px 4px;pointer-events:none}
+.book:after{content:"";width:8px;position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#090c17,#343c57,#11172f);box-shadow:2px 0 5px #0008}
+.book:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 6px #171c2b,inset 0 0 0 7px #dbb87fbb,inset 12px 0 20px #0005,0 28px 76px #0009,0 0 70px #c7ac6550}
+.book:active{transform:scale(.992)}
+.corner{position:absolute;color:#c5a372;font-size:28px;font-family:Georgia,serif;line-height:1;opacity:.8}
+.corner.tl{top:25px;left:32px}.corner.tr{top:25px;right:25px;transform:rotate(90deg)}.corner.bl{bottom:25px;left:32px;transform:rotate(-90deg)}.corner.br{bottom:25px;right:25px;transform:rotate(180deg)}
+.constellation{width:150px;height:150px;position:relative;display:grid;place-items:center;margin:0 0 20px;color:var(--gold);filter:drop-shadow(0 0 16px #f6cb7633)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid #d5b37a75}
+.ring.inner{inset:13px;border-style:dashed;border-color:#d5b37a50}
+.ring.outer{inset:-8px;border-color:#d5b37a25}
+.ring.cross{inset:24px;border-radius:1px;transform:rotate(45deg);border-color:#d5b37a60}
+.ring.cross2{inset:24px;transform:rotate(0deg);border-color:#d5b37a40;border-radius:1px}
+.sun{font-family:Georgia,serif;font-size:68px;line-height:1;z-index:1;text-shadow:0 0 20px #ffde8a66}
+.small-star{position:absolute;color:#e9d2a2;font-size:15px}
+.small-star.s1{left:-5px;top:30px}.small-star.s2{right:-3px;bottom:27px}.small-star.s3{top:-17px;left:calc(50% - 6px)}.small-star.s4{bottom:-17px;left:calc(50% - 6px)}
+.book-title{position:relative;font-family:"Iropke Batang","MaruBuri","AppleMyungjo","Noto Serif KR",Georgia,serif;font-size:1.6rem;line-height:1.4;font-weight:600;letter-spacing:-.05em}
+.book-subtitle{font-size:.9rem;color:#c1bed1;margin-top:9px;line-height:1.5}
+.open-label{font-size:15px;font-weight:700;background:linear-gradient(135deg,#efd7a8,#c9a36d);color:#251e31;border:1px solid #f4dead;padding:13px 23px;border-radius:5px;letter-spacing:-.02em;margin-top:24px;box-shadow:0 5px 20px #0003}
+.result{position:relative;display:none;min-height:400px;width:100%;text-align:center;border-radius:12px 19px 19px 12px;padding:35px 40px;background:radial-gradient(ellipse at center,#fffaf0 0%,#f3ead7 78%,#e7d7b8 100%);color:var(--ink);box-shadow:0 25px 75px #0008,inset 13px 0 24px -20px #746448,inset -13px 0 24px -20px #746448;border:1px solid #bca680;overflow:hidden}
+.result:before{content:"";position:absolute;inset:9px;border:1px solid #a78d5b6b;border-radius:5px 11px 11px 5px;pointer-events:none}
+.result.show{display:block;animation:reveal .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(10px) scale(.975);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.result-category{font-size:14px;font-weight:700;color:#867045;margin:5px 0 18px;display:flex;align-items:center;gap:10px;justify-content:center}
+.result-category:before,.result-category:after{content:"";height:1px;width:36px;background:linear-gradient(90deg,transparent,#b09864)}
+.result-category:after{transform:rotate(180deg)}
+.result-message{font:600 clamp(1.6rem,4.6vw,2.3rem)/1.55 "Iropke Batang","MaruBuri","AppleMyungjo","Noto Serif KR",Georgia,serif;letter-spacing:-.07em;overflow-wrap:anywhere;word-break:keep-all;margin:0 auto 24px;max-width:580px}
+.rule{color:#a58b54;display:flex;align-items:center;gap:13px;justify-content:center;font-size:14px;margin:0 auto 20px}
+.rule:before,.rule:after{content:"";height:1px;width:44px;background:#aa925763}
+.result-label{font-size:.8rem;font-weight:700;color:#806b44;letter-spacing:.08em;margin:0 0 7px}
+.result-action{font-size:1rem;line-height:1.7;margin:0 auto 20px;max-width:520px;word-break:keep-all;color:#393445}
+.question-block{background:#a1845011;border:1px solid #a1845029;border-radius:8px;padding:14px 16px;max-width:520px;margin:auto}
+.question-block p{font-size:.98rem;line-height:1.6;margin:0;word-break:keep-all;color:#4f4354}
+.result-actions{display:none;gap:9px;justify-content:center;flex-wrap:wrap;margin:20px auto 3px}
+.result-actions.show{display:flex}
+.primary,.secondary{border-radius:7px;padding:12px 18px;font-weight:600;font-size:15px;line-height:1.35}
+.primary{color:#211e31;background:linear-gradient(135deg,#f0d9a8,#c8a16a);border:1px solid #e9ce98}
+.primary:hover{filter:brightness(1.08)}
+.secondary{background:#ffffff08;border:1px solid #ffffff28;color:#d8d8e4}
+.secondary:hover{border-color:#d8b47c;color:#f3dbb1}
+.secondary.saved{color:#f1d49f;border-color:#d8b47c}
+.page-note{color:#9298b3;font-size:.82rem;line-height:1.75;margin:23px auto 0;max-width:630px;word-break:keep-all}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);background:#292b45;border:1px solid #b69b7080;box-shadow:0 8px 35px #0006;border-radius:8px;padding:13px 22px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:5;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{max-width:620px;width:calc(100% - 32px);max-height:88svh;background:#171c31;color:#f3efe7;border:1px solid #d7b77465;box-shadow:0 25px 100px #0009;border-radius:13px;padding:0;overflow:auto}
+dialog::backdrop{background:#060912bd;backdrop-filter:blur(5px)}
+.dialog-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 24px;background:#171c31;z-index:1;border-bottom:1px solid #ffffff18}
+.dialog-top h2{font-size:20px;margin:0;letter-spacing:-.04em}
+.close{background:transparent;border:1px solid #ffffff2b;border-radius:6px;color:#e6e3eb;font-size:20px;width:37px;height:37px}
+.saved-list{padding:20px 24px 26px;display:grid;gap:12px;text-align:left}
+.empty{text-align:center;padding:40px 12px;color:#b9bbd0;line-height:1.8}
+.saved-card{background:#ffffff06;border:1px solid #d7b77430;border-radius:9px;padding:17px}
+.saved-category{color:#d7bc8a;font-size:12px;font-weight:700}
+.saved-message{font-size:1.1rem;font-weight:700;line-height:1.6;margin:6px 0}
+.saved-action,.saved-question{font-size:.9rem;color:#b9bed3;line-height:1.6;margin:7px 0}
+.saved-controls{display:flex;gap:8px;margin-top:12px}
+.saved-controls button{border:1px solid #ffffff21;background:#ffffff05;border-radius:5px;padding:7px 12px;color:#dedce9;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:600px){
+.site-header{padding:19px 17px}.brand{font-size:14px;gap:7px}.brand-mark{width:30px;height:30px}.library-btn{padding:9px 11px;font-size:13px}
+main{padding:7px 15px 24px}.hero{margin-bottom:24px}.hero p{font-size:.94rem;margin-top:11px}.ornament{margin:6px 0 15px}.count{font-size:13px}
+.choice{margin-bottom:20px}.chips{gap:6px}.chip{font-size:13px;padding:9px 12px}.book{min-height:370px;padding:24px}.book-title{font-size:1.4rem}.book-subtitle{font-size:.85rem}
+.constellation{width:132px;height:132px;margin-bottom:16px}.sun{font-size:62px}.result{padding:27px 22px 26px;min-height:370px}.result-message{margin-bottom:20px;line-height:1.5}
+.result-action{font-size:.95rem}.question-block{padding:12px}.question-block p{font-size:.92rem}
+.primary,.secondary{padding:11px 12px;font-size:14px}.result-actions{gap:7px;margin-top:14px}.stage:before{inset:-25px 0 -15px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<header class="site-header">
+<div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>마법의 고민 해결책</span></div>
+<button class="library-btn" id="libraryBtn" type="button"><span class="heart" aria-hidden="true">♡</span>보관함 <span id="savedCount">0</span></button>
+</header>
+<main>
+<section class="hero">
+<div class="ornament" aria-hidden="true">✦</div>
+<h1>마법의 고민 해결책</h1>
+<p>눈을 잠시 감고, 마음속 고민을 떠올려 보세요.<br>책을 펼치는 순간, 당신에게 새로운 시선이 찾아옵니다.</p>
+<div class="count">10,000가지 조언이 당신을 기다립니다</div>
+</section>
+<section class="choice" aria-label="고민 주제 선택">
+<p class="choice-label">어떤 고민을 하고 있나요?</p>
+<div class="chips" id="chips" role="group" aria-label="고민 주제"></div>
+</section>
+<section class="stage" aria-label="마법의 책">
+<button class="book" id="book" type="button" aria-label="마법의 책 펼치기" disabled>
+<span class="corner tl" aria-hidden="true">❧</span><span class="corner tr" aria-hidden="true">❧</span><span class="corner bl" aria-hidden="true">❧</span><span class="corner br" aria-hidden="true">❧</span>
+<span class="constellation" aria-hidden="true"><span class="ring outer"></span><span class="ring"></span><span class="ring inner"></span><span class="ring cross"></span><span class="ring cross2"></span><span class="sun">✧</span><span class="small-star s1">✦</span><span class="small-star s2">✧</span><span class="small-star s3">✦</span><span class="small-star s4">✦</span></span>
+<span class="book-title">마음속에 답을 묻는 시간</span>
+<span class="book-subtitle">떠오른 고민을 생각하며 책을 클릭해 보세요.</span>
+<span class="open-label" id="openLabel">책을 불러오는 중</span>
+</button>
+<article class="result" id="result" aria-live="polite" aria-atomic="true" tabindex="-1">
+<div class="result-category" id="resultCategory"></div>
+<h2 class="result-message" id="message"></h2>
+<div class="rule" aria-hidden="true">✧</div>
+<p class="result-label">오늘의 작은 실천</p>
+<p class="result-action" id="action"></p>
+<div class="question-block"><div class="result-label">나에게 물어보기</div><p id="question"></p></div>
+</article>
+<div class="result-actions" id="resultActions">
+<button class="primary" id="again" type="button">새로운 조언 펼치기</button>
+<button class="secondary" id="save" type="button" aria-pressed="false">♡ 보관하기</button>
+<button class="secondary" id="copy" type="button">문구 복사</button>
+</div>
+</section>
+<p class="page-note">이 책은 무작위로 조언을 전하며, 고민에 대한 확정적인 답이나 전문적인 판단을 대신하지 않습니다.<br>고민의 내용은 입력하거나 저장하지 않아도 됩니다.</p>
+</main>
+<dialog id="library" aria-labelledby="dialogTitle">
+<div class="dialog-top"><h2 id="dialogTitle">마음에 담아 둔 조언</h2><button class="close" id="closeLibrary" type="button" aria-label="보관함 닫기">×</button></div>
+<div class="saved-list" id="savedList"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const categories=[
+["all","모든 고민"],["choice","선택과 결정"],["work","일과 커리어"],["people","인간관계"],["love","사랑과 마음"],["self","자존감과 자기 이해"],["calm","마음의 여유"],["growth","성장과 배움"],["life","돈과 생활"],["goal","목표와 꿈"],["everyday","일상과 변화"]
+];
+const labels=Object.fromEntries(categories);
+const $=id=>document.getElementById(id);
+let selected="all",cards=[],current=null,seen=new Set(),toastTimer=null;
+let saved=[];
+try{const raw=JSON.parse(localStorage.getItem("magic-answer-saved-v1")||"[]");if(Array.isArray(raw)){saved=raw.filter(x=>x&&typeof x.id==="number"&&typeof x.message==="string"&&typeof x.action==="string"&&typeof x.question==="string"&&labels[x.category]).slice(0,10000)}}catch{}
+function renderChips(){
+ $("chips").replaceChildren();
+ for(const [id,label] of categories){
+  const b=document.createElement("button");b.type="button";b.className="chip"+(selected===id?" active":"");b.textContent=label;b.setAttribute("aria-pressed",String(selected===id));
+  b.addEventListener("click",()=>{selected=id;for(const btn of $("chips").children){const active=btn.dataset.id===id;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));}if(current)resetBook();});
+  b.dataset.id=id;$("chips").append(b);
+ }
+}
+function resetBook(){
+ current=null;$("result").classList.remove("show");$("book").hidden=false;$("resultActions").classList.remove("show");
+}
+function draw(){
+ if(!cards.length)return;
+ const source=selected==="all"?cards:cards.filter(c=>c.category===selected);
+ let pool=source.filter(c=>!seen.has(c.id));
+ if(!pool.length){for(const c of source)seen.delete(c.id);pool=source.filter(c=>!current||c.id!==current.id);if(!pool.length)pool=source}
+ current=pool[Math.floor(Math.random()*pool.length)];seen.add(current.id);
+ $("message").textContent=current.message;$("action").textContent=current.action;$("question").textContent=current.question;$("resultCategory").textContent=labels[current.category];
+ $("book").hidden=true;$("result").classList.remove("show");void $("result").offsetWidth;$("result").classList.add("show");$("resultActions").classList.add("show");updateSavedState();
+}
+function persist(){
+ try{localStorage.setItem("magic-answer-saved-v1",JSON.stringify(saved));return true}catch{return false}
+}
+function updateSavedState(){
+ $("savedCount").textContent=saved.length;
+ const isSaved=!!current&&saved.some(x=>x.id===current.id);
+ $("save").textContent=isSaved?"♥ 보관됨":"♡ 보관하기";$("save").classList.toggle("saved",isSaved);$("save").setAttribute("aria-pressed",String(isSaved));
+}
+function toggleSave(card){
+ const i=saved.findIndex(c=>c.id===card.id);
+ if(i>=0){saved.splice(i,1);showToast(persist()?"보관함에서 삭제했습니다.":"이번 방문에서만 삭제했습니다.")}
+ else{saved.unshift(card);showToast(persist()?"보관함에 담았습니다.":"이번 방문에서만 보관됩니다.")}
+ updateSavedState();if($("library").open)renderLibrary();
+}
+function formatted(card){return card.message+"\n\n오늘의 작은 실천: "+card.action+"\n\n나에게 물어보기: "+card.question}
+async function copyCard(card){
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(formatted(card));
+  else{const t=document.createElement("textarea");t.value=formatted(card);t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const success=document.execCommand("copy");t.remove();if(!success)throw Error("copy")}
+  showToast("조언을 복사했습니다.");
+ }catch{showToast("복사할 수 없습니다. 문구를 직접 선택해 주세요.")}
+}
+function showToast(message){
+ $("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400);
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function renderLibrary(){
+ const list=$("savedList");list.replaceChildren();
+ if(!saved.length){list.append(el("div","empty","마음에 남는 조언을 보관해 보세요.\n아직 담아 둔 조언이 없습니다."));return}
+ for(const card of saved){
+  const item=el("article","saved-card");item.append(el("div","saved-category",labels[card.category]),el("h3","saved-message",card.message),el("p","saved-action",card.action),el("p","saved-question",card.question));
+  const controls=el("div","saved-controls");const copy=el("button","","복사");copy.type="button";copy.onclick=()=>copyCard(card);
+  const remove=el("button","","삭제");remove.type="button";remove.onclick=()=>toggleSave(card);
+  controls.append(copy,remove);item.append(controls);list.append(item);
+ }
+}
+$("book").addEventListener("click",draw);$("again").addEventListener("click",draw);$("save").addEventListener("click",()=>current&&toggleSave(current));$("copy").addEventListener("click",()=>current&&copyCard(current));
+$("libraryBtn").addEventListener("click",()=>{renderLibrary();$("library").showModal()});$("closeLibrary").addEventListener("click",()=>$("library").close());
+$("library").addEventListener("click",e=>{if(e.target===$("library")){const r=$("library").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("library").close();}});
+renderChips();updateSavedState();
+for(let i=0;i<100;i++){const s=el("i","star");const x=(i*71.731+13)%100,y=(i*29.384+5)%100;const size=i%11===0?2.2:i%3===0?1.35:.8;s.style.cssText="left:"+x+"%;top:"+y+"%;width:"+size+"px;height:"+size+"px;opacity:"+(0.16+(i%7)*.085);$("stars").append(s)}
+async function load(){
+ try{const response=await fetch("./themes.json");if(!response.ok)throw Error("load");const themes=await response.json();cards=[];for(const t of themes){for(const message of t.messages){for(const action of t.actions){for(const question of t.questions){cards.push({id:cards.length+1,category:t.category,message,action,question});}}}}if(cards.length!==10000)throw Error("count");$("book").disabled=false;$("openLabel").textContent="마법의 책 펼치기";}
+ catch{$("openLabel").textContent="다시 불러오기";$("book").disabled=false;$("book").addEventListener("click",()=>{$("book").disabled=true;$("openLabel").textContent="책을 불러오는 중";load()},{once:true});showToast("조언을 불러오지 못했습니다. 다시 시도해 주세요.")}
+}
+load();
+</script>
+</body>
+</html>
